@@ -12,8 +12,8 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--w:#3a0b16;--b:#fff;color-scheme:dark}}
 :root{--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Cpath d='M0 40h13M67 40h13M40 0v13M40 67v13'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--w);font-family:Cairo,system-ui,Tahoma,sans-serif}
-body{background:var(--w);color:var(--b);line-height:1.85;overflow-x:hidden}
+html{scroll-behavior:smooth;background:var(--w);font-family:Cairo,system-ui,Tahoma,sans-serif;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+body{background:var(--w);color:var(--b);line-height:1.85;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 a{color:inherit;text-decoration:none}ul{list-style:none}
 :focus-visible{outline:3px dashed currentColor;outline-offset:4px}
 .ff{font-family:"Aref Ruqaa",serif}
@@ -42,7 +42,7 @@ h2.t{font:700 clamp(36px,5vw,58px)/1.3 "Aref Ruqaa",serif;margin-bottom:10px}
 /* nav */
 .nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:22px;background:var(--w);color:var(--b);border:2px solid var(--b);border-radius:999px;padding:6px 8px 6px 20px;box-shadow:0 0 0 5px var(--w),0 0 0 6.5px var(--b);max-width:94%}
-.brand{display:flex;align-items:center;gap:10px;font:700 18px "Aref Ruqaa",serif;white-space:nowrap}.brand svg{width:30px;height:30px;color:var(--b)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Aref Ruqaa",serif;white-space:nowrap}.brand img{display:block;width:40px;height:44px;object-fit:contain;background:#100d08;border:1px solid #c99a39;border-radius:10px;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .35s var(--ease)}.brand:hover img{transform:translateY(-2px) scale(1.04)}
 .links{display:flex;gap:18px;font-size:13.5px;font-weight:600}.links a{padding:4px 2px;border-bottom:2px solid transparent}.links a.on,.links a:hover{border-color:var(--b)}
 .pill .btn{height:40px;padding:0 20px;font-size:13.5px}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--b);background:none;color:var(--b);font-size:17px;cursor:pointer}
@@ -62,9 +62,8 @@ h2.t{font:700 clamp(36px,5vw,58px)/1.3 "Aref Ruqaa",serif;margin-bottom:10px}
 .ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
 .mih{border-radius:999px 999px 24px 24px;border:2px solid var(--b);padding:12px;position:relative}
 .mih video,.ph{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:999px 999px 14px 14px;background:var(--w)}
-.mih video{width:min(100%,360px);aspect-ratio:9/16;object-fit:cover;margin-inline:auto;background:transparent}
-.ph{display:grid;place-items:center;text-align:center;padding:30px;color:var(--w);font-size:14px;background:repeating-linear-gradient(135deg,var(--b) 0 12px,color-mix(in srgb,var(--b) 88%,var(--w)) 12px 24px)}
-.ph[hidden]{display:none!important}
+.ph{display:grid;place-items:center;background:#100d08}.ph img{display:block;width:min(62%,260px);height:auto;object-fit:contain}
+.mih video[hidden],.ph[hidden]{display:none}
 .mih figcaption{text-align:center;font:700 18px "Aref Ruqaa",serif;padding:10px 0 2px}
 .hadith{font:400 clamp(26px,3.4vw,40px)/1.7 "Aref Ruqaa",serif;margin:8px 0 6px}.src{font-size:13px;opacity:.75;margin-bottom:30px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stats div{border:2px solid var(--b);border-radius:18px;padding:16px;text-align:center}.stats b{display:block;font:700 28px "Aref Ruqaa",serif;line-height:1.3}.stats span{font-size:12.5px;opacity:.8}
@@ -99,13 +98,14 @@ select option{background:var(--w);color:var(--b)}input:focus,select:focus,textar
 [aria-invalid=true]{border-bottom-style:dashed;border-bottom-width:3px}.er{font-size:12.5px;min-height:20px;font-weight:600}
 .st{margin-top:14px;font-size:14px;font-weight:700;text-align:center}
 footer{text-align:center;padding:90px 0 calc(34px + env(safe-area-inset-bottom,0px))}
+footer .footer-logo{display:block;width:78px;height:88px;object-fit:contain;margin:0 auto 16px;background:#100d08;border:1px solid #c99a39;border-radius:14px;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 footer .bism{font-size:34px}.fl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin:18px 0;font-size:14px}.fl a{border-bottom:1px solid currentColor;opacity:.9}.cp{font-size:12.5px;opacity:.75;margin-top:22px;border-top:1px solid rgba(128,128,128,.4);padding-top:16px}
 dialog{border:2px solid var(--b);border-radius:20px;padding:24px;width:min(700px,94vw);max-height:86vh;background:var(--w);color:var(--b)}dialog::backdrop{background:rgba(40,5,14,.7)}
 .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.x{width:36px;height:36px;border:2px solid var(--b);background:none;color:var(--b);border-radius:50%;cursor:pointer}
 .req{border-top:1px solid var(--b);padding:14px 0;font-size:14px}.req .m{display:flex;gap:14px;flex-wrap:wrap;opacity:.8;font-size:13px}.lk{border:0;background:none;color:var(--b);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:960px){.ab{grid-template-columns:1fr;gap:44px}.mih{max-width:380px;margin-inline:auto}.g3{grid-template-columns:repeat(2,1fr)}.mh:nth-child(3n+2){margin-top:0}.mh:nth-child(2n){margin-top:40px}}
-@media(max-width:760px){.burger{display:block}.pill{gap:12px;padding-inline-start:14px}.pill>.btn{display:none}.pill .brand{flex:1}
+@media(max-width:760px){html,body{touch-action:pan-y pinch-zoom}.hero .star{display:none}.hz{overflow:hidden;border-radius:50%}.burger{display:block}.pill{gap:12px;padding-inline-start:14px}.pill>.btn{display:none}.pill .brand{flex:1}
 .links{position:fixed;inset:0;z-index:150;background:var(--b);color:var(--w);flex-direction:column;align-items:center;justify-content:center;gap:10px;font:700 32px "Aref Ruqaa",serif;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.links.open{opacity:1;visibility:visible}.links a.on,.links a:hover{border-color:var(--w)}
 .burger.open{position:relative;z-index:160;background:var(--w)}
 .g3,.f2,.ci,.stats{grid-template-columns:1fr}.mh:nth-child(n){margin-top:0}.mus{padding:44px 24px 34px}section{padding:80px 0}.arch{padding:104px 24px 40px}}
@@ -120,7 +120,7 @@ dialog{border:2px solid var(--b);border-radius:20px;padding:24px;width:min(700px
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 
 <div class="nav"><nav class="pill" aria-label="التنقل الرئيسي">
-<a class="brand" href="#home"><svg aria-hidden="true"><use href="#sm"/></svg>ابن الجزري</a>
+<a class="brand" href="#home"><img src="academy-logo.png" alt="شعار أكاديمية ابن الجزري الدولية">ابن الجزري</a>
 <ul class="links" id="links"><li><a href="#home">الرئيسية</a></li><li><a href="#about">عن الأكاديمية</a></li><li><a href="#paths">المسارات</a></li><li><a href="#programs">100 حافظة</a></li><li><a href="#library">المكتبة</a></li><li><a href="#team">الفريق</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
 <a href="#contact" class="btn">ابدأ الالتحاق</a>
 <button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="links">☰</button>
@@ -141,7 +141,7 @@ dialog{border:2px solid var(--b);border-radius:20px;padding:24px;width:min(700px
 <div class="mq" aria-label="مزايا الأكاديمية"><div class="mqt" aria-hidden="false" id="mqt"></div></div>
 
 <section class="paper" id="about"><div class="pat"></div><div class="wrap"><div class="ab">
-<figure class="mih rv"><video id="promo" controls muted loop playsinline preload="metadata" aria-label="الفيديو التعريفي"><source src="academy-promo.mp4" type="video/mp4"></video><div class="ph" id="ph" hidden>الفيديو التعريفي غير متاح حالياً<br>(ملف academy-promo.mp4 غير موجود)</div><figcaption>علمٌ يُتعلّم .. وقرآنٌ يُتقن</figcaption></figure>
+<figure class="mih rv"><video id="promo" controls muted loop playsinline preload="metadata" aria-label="الفيديو التعريفي"><source src="academy-promo.mp4" type="video/mp4"></video><div class="ph" id="ph" hidden><img src="academy-logo.png" alt="شعار الأكاديمية"></div><figcaption>علمٌ يُتعلّم .. وقرآنٌ يُتقن</figcaption></figure>
 <div class="rv"><span class="lab">لِخِدْمَةِ القُرْآنِ الكَرِيمِ</span>
 <blockquote class="hadith">«خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ»</blockquote><div class="src">رواه البخاري</div>
 <div class="stats"><div><b>2019</b><span>سنة التأسيس</span></div><div><b>عن بُعد</b><span>تعليم مرن</span></div><div><b>100+</b><span>حافظة هدفنا</span></div></div>
@@ -176,7 +176,7 @@ dialog{border:2px solid var(--b);border-radius:20px;padding:24px;width:min(700px
 </main>
 
 <footer class="field" style="margin-top:0"><div class="pat"></div><div class="wrap">
-<div class="bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><strong>أكاديمية ابن الجزري الدولية</strong>
+<img class="footer-logo" src="academy-logo.png" alt="شعار أكاديمية ابن الجزري الدولية"><div class="bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><strong>أكاديمية ابن الجزري الدولية</strong>
 <p style="opacity:.85;max-width:520px;margin:6px auto 0">تعلّم القرآن الكريم وحفظه وتلاوته والتأهيل للإجازة بالسند المتصل عن بُعد.</p>
 <div class="fl"><a href="https://ebnljazary.academy/ar/hafiza-100/">مشروع 100 حافظة</a><a href="https://ebnljazary.academy/ar/programs/current/">الدورات الحالية</a><a href="https://ebnljazary.academy/ar/team/">الفريق</a><a href="https://ebnljazary.academy/ar/about/">عن الأكاديمية</a></div>
 <div class="fl"><a href="https://ebnljazary.academy/ar/departments/memorization/">الحفظ</a><a href="https://ebnljazary.academy/ar/departments/recitation/">التلاوة</a><a href="https://ebnljazary.academy/ar/departments/ijaza/">الإجازة</a><a href="https://ebnljazary.academy/ar/departments/teachers/">المعلمين</a></div>
